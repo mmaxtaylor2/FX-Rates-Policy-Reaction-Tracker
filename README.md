@@ -7,6 +7,15 @@ Tracks FX spot moves, yield curve shifts, and volatility changes around policy e
 
 Market reactions to central bank policy decisions are often discussed qualitatively, but comparing transmission across FX, rates, and volatility in a consistent, event-driven framework is nontrivial. This project was built to quantify how different central banks transmit policy signals across asset classes by standardizing event windows and measuring cross-asset responses around policy decisions.
 
+## Results at a Glance
+
+![Average FX reaction by central bank](charts/reaction_by_bank.svg)
+
+- Fed, BOJ and RBA reactions **build over 10 days** rather than peaking on decision day
+- RBNZ and BOC moves fade or reverse within 10 days, and the ECB barely moves FX on average
+
+![Average reaction by window](charts/reaction_window_averages.png)
+
 ## Live App
 https://fx-rates-policy-reaction-tracker-ru45vwkrmjnwawnqdoqyct.streamlit.app
 
