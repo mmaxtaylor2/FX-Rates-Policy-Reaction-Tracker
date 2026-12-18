@@ -1,94 +1,39 @@
-## FX & Rates Policy Reaction Tracker
+# FX & Rates Policy Reaction Tracker
 
-A multi-asset dashboard for analyzing market reactions to central bank policy decisions.
-Tracks FX spot moves, yield curve shifts, and volatility changes around policy events (Fed, ECB, BoE, BoC).
+**[Live app](https://fx-rates-policy-reaction-tracker-ru45vwkrmjnwawnqdoqyct.streamlit.app)**
 
-## Problem Context
-
-Market reactions to central bank policy decisions are often discussed qualitatively, but comparing transmission across FX, rates, and volatility in a consistent, event-driven framework is nontrivial. This project was built to quantify how different central banks transmit policy signals across asset classes by standardizing event windows and measuring cross-asset responses around policy decisions.
-
-## Results at a Glance
+An event study of how currencies and the U.S. yield curve react to central bank decisions. It covers **all 55 rate decisions from 7 central banks in 2025** (Fed, ECB, BOE, BOJ, BOC, RBA, RBNZ).
 
 ![Average FX reaction by central bank](charts/reaction_by_bank.svg)
 
-- Fed, BOJ and RBA reactions **build over 10 days** rather than peaking on decision day
-- RBNZ and BOC moves fade or reverse within 10 days, and the ECB barely moves FX on average
+## Results
+
+- **Short-term moves are small and mixed.** Averaged across banks, the 1-day move is under 0.3% for every bank except the BOJ (−0.6%)
+- **Most of the 10-day move is the 2025 dollar slide,** not the decision itself: any 20-day window in 2025 averaged about +0.6%
+- **The biggest 1-day moves clustered in April–May 2025** (ECB, BOE, RBNZ and BOJ decisions), when tariff news was moving markets at the same time
+- **Curve:** the U.S. 3M–10Y slope steepened most after the ECB's June cut (+15 bps)
 
 ![Average reaction by window](charts/reaction_window_averages.png)
 
-## Live App
-https://fx-rates-policy-reaction-tracker-ru45vwkrmjnwawnqdoqyct.streamlit.app
+## How It Works
 
-## Project Overview
+- **Calendar:** `data/central_bank_events.csv`, checked against each central bank's 2025 decisions
+- **FX:** EURUSD, GBPUSD and USDJPY daily closes. USDJPY is inverted so a positive move always means a weaker dollar
+- **Windows:** 1, 3, 5 and 10 trading days before vs. after each decision
+- **Rates:** the U.S. 3-month and 10-year yields (Yahoo ^IRX, ^TNX); slope change is reported in basis points
 
-This project simulates the workflow of a junior macro/FX research analyst:
+## Run It
 
-Imports a calendar of central bank decisions
-Builds event windows around each meeting (1D, 3D, 5D, 10D moves)
-Measures FX spot reaction and front-end vs long-end rate shifts
-Compares transmission across central banks
-Generates a PDF policy reaction report
-
-The output aims to replicate a simplified internal macro briefing tool.
-
-## Key Features
-
-Navigation dashboard by asset: Overview, FX, Yield Curve, Volatility, Export
-Central bank comparison panel (cross-sectional slope reactions)
-FX spot reaction measurements: EURUSD, GBPUSD, USDJPY
-Yield curve impact using 2s10s slope (basis point change)
-Volatility shock vs curve transmission scatter analysis
-PDF export for use in reports, portfolios, and interview discussion
-
-### Visualization Note
-
-FX spot prices are displayed in absolute levels to preserve economic context (e.g., USDJPY vs EURUSD). Because FX pairs trade on different numerical scales, relative price movement comparisons may appear visually compressed for lower-level pairs. Event-window reaction metrics and tabular outputs should be used for cross-asset comparison.
-
-## Architecture
-
-FX-Rates-Policy-Reaction-Tracker/
-│
-├── main.py                         # Runs the pipeline and generates datasets
-├── streamlit_app.py                # Front-end dashboard interface
-│
-├── data/                           # Generated outputs
-│   ├── central_bank_events.csv
-│   ├── event_reaction_output.csv
-│   ├── yield_curve_reaction.csv
-│   ├── fx_prices.csv
-│   └── volatility_reaction.csv
-│
-├── scripts/                        # Processing modules
-│   ├── pipeline.py
-│   ├── data_fetcher.py
-│   ├── event_engine.py
-│   ├── yield_curve_engine.py
-│   ├── vol_engine.py
-│   └── fx_price_builder.py
-│
-└── requirements.txt                # Runtime dependencies
-
-## How To Run
-
-1. Create environment (optional but recommended)
-python3 -m venv venv
-source venv/bin/activate
-
-2. Install dependencies
+```bash
 pip install -r requirements.txt
-
-3. Generate data from the pipeline
-python3 main.py
-
-4. Launch dashboard
+python3 main.py              # rebuild the data
 streamlit run streamlit_app.py
+```
 
-## Data Sources
-FX spot prices: Yahoo Finance (EURUSD=X, GBPUSD=X, USDJPY=X)
-Sovereign yields: Yahoo Finance government bond tickers
-Volatility: ATM implied volatility proxies
-Policy calendar: User-defined CSV (follows included schema)
+```
+data/       events, FX prices, yields and reaction outputs
+scripts/    pipeline, event engine, yield curve engine, charts
+charts/     static and interactive charts
+```
 
-
-
-
+Feature list and architecture: [METHODOLOGY.md](METHODOLOGY.md)

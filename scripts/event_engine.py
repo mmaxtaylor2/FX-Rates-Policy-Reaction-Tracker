@@ -9,6 +9,13 @@ WINDOWS = [1, 3, 5, 10]
 
 def generate_event_windows(events_df, price_df):
     price_df.index = pd.to_datetime(price_df.index, errors="coerce")
+
+    # Put every pair on the same footing: foreign currency per USD inverted,
+    # so a positive move always means the dollar weakened. USDJPY is quoted
+    # the other way round from EURUSD/GBPUSD, so averaging it raw would cancel out.
+    price_df = price_df.copy()
+    for col in [c for c in price_df.columns if str(c).startswith("USD")]:
+        price_df[col] = 1 / price_df[col]
     events_df["Date"] = pd.to_datetime(events_df["Date"], errors="coerce")
 
     records = []
