@@ -19,7 +19,7 @@ An event study of how currencies and the U.S. yield curve react to central bank 
 
 - **Calendar:** `data/central_bank_events.csv`, checked against each central bank's 2025 decisions
 - **FX:** EURUSD, GBPUSD and USDJPY daily closes. USDJPY is inverted so a positive move always means a weaker dollar
-- **Windows:** 1, 3, 5 and 10 trading days before vs. after each decision
+- **Windows:** 1, 3, 5 and 10 trading days, measured from the close N days before each decision to the close N days after (so the "1-day" move spans two trading days)
 - **Rates:** the U.S. 3-month and 10-year yields (Yahoo ^IRX, ^TNX); slope change is reported in basis points
 
 ## Run It
