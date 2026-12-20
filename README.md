@@ -1,8 +1,6 @@
 # FX & Rates Policy Reaction Tracker
 
-**Skills:** Python (pandas, yfinance, matplotlib, Plotly) · event study design · FX and rates analysis · Streamlit
-
-**Keywords:** Foreign exchange · Monetary policy · Event study · Market analysis · Data visualization
+**Skills:** Python (pandas, yfinance, matplotlib, Plotly) · event study design · FX and rates analysis · Streamlit · foreign exchange · monetary policy · market analysis
 
 **[Live app](https://fx-rates-policy-reaction-tracker-ru45vwkrmjnwawnqdoqyct.streamlit.app)**
 
