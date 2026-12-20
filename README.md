@@ -2,6 +2,8 @@
 
 **Skills:** Python (pandas, yfinance, matplotlib, Plotly) · event study design · FX and rates analysis · Streamlit
 
+**Keywords:** Foreign exchange · Monetary policy · Event study · Market analysis · Data visualization
+
 **[Live app](https://fx-rates-policy-reaction-tracker-ru45vwkrmjnwawnqdoqyct.streamlit.app)**
 
 I wanted to know how much currencies and the U.S. yield curve actually move around central bank decisions. I built an event study covering all 55 rate decisions from 7 central banks in 2025 (Fed, ECB, BOE, BOJ, BOC, RBA, RBNZ).
